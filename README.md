@@ -49,17 +49,27 @@ holds its listing in the MCP Registry.
 
 You need a VeriActa account (200 free credits at sign-up): https://veriacta.ai/account
 
-### Claude, ChatGPT and other assistants with connectors
+### Claude
+
+VeriActa is a plugin in Claude's directory: the skill plus this server, in one install, for Claude chat, Cowork and
+Claude Code. Add it from
+https://claude.ai/directory/connectors/veriacta, then sign in or create an account and allow Claude. There is no key to copy.
+
+### Claude Code
+
+A plugin added to your claude.ai account loads in Claude Code by itself when you sign in with that account. Or install
+it from this repository:
+
+```
+/plugin marketplace add veriacta/veriacta-mcp
+/plugin install veriacta@veriacta
+```
+
+### ChatGPT and other assistants with connectors
 
 Add a custom connector (or custom MCP server) with the address `https://veriacta.ai/mcp`. The assistant opens a VeriActa page
 where you sign in or create an account and allow the app. There is no key to copy, and you can disconnect the app
 on your account page.
-
-### Claude Code
-
-```bash
-claude mcp add --transport http veriacta https://veriacta.ai/mcp
-```
 
 ### VS Code and GitHub Copilot
 
@@ -128,16 +138,9 @@ Antigravity opens a browser to sign in when the server first connects. Or add th
 Create an API key at https://veriacta.ai/account and add it in the host's own settings as an `Authorization: Bearer` header
 (or `X-API-Key`). Keep the key in an environment variable, not in a file you commit.
 
-### As a plugin or a skill
+### The skill alone
 
-This repository is also a plugin: the skill plus this server, in one install. In Claude Code:
-
-```
-/plugin marketplace add veriacta/veriacta-mcp
-/plugin install veriacta@veriacta
-```
-
-Or the skill alone, in any host that reads Agent Skills:
+In any host that reads Agent Skills:
 
 ```bash
 npx skills add veriacta/veriacta-mcp --skill veriacta
