@@ -13,11 +13,11 @@ Sources: EU law from EUR-Lex, Polish law from the Dziennik Ustaw (ISAP), Spanish
 
 For Poland it also finds PKD activity and PKWiU product codes, reads official guidance (ZUS, Ministry of Finance, eureka tax rulings), and checks companies: VAT status, white-list accounts, KRS entry and representatives. Companies in 24 more countries too.
 
-Eight read-only tools, with the country as a parameter. Developers get the same law from the REST API (`/v1/law`). Sign in with OAuth or an API key; a new account gets 200 free credits. VeriActa gives legal information from official sources, not legal advice.
+Nine read-only tools, with the country as a parameter. Developers get the same law from the REST API (`/v1/law`). Sign in with OAuth or an API key; a new account gets 200 free credits. VeriActa gives legal information from official sources, not legal advice.
 
 ## Countries
 
-- **Poland** (`PL`): law, case law, classifications (PKD, PKWiU, KSEF, JPK_V7), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (NIERUCHOMOSCI, ROLNY, LESNY) and national figures of the year
+- **Poland** (`PL`): law, case law, classifications (PKD, PKWiU, KSEF, JPK_V7), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (NIERUCHOMOSCI, ROLNY, LESNY) and national figures of the year, obligations under the statutes
 - **Spain** (`ES`): law, case law, classifications (CNAE, VERIFACTU, SII, FACTURAE, TICKETBAI), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (IRPF, ITP, AJD, ISD, IP, IS, IVA, IBI, IVTM, ICIO, IAE) and national figures of the year
 - **European Union** (`EU`): law, case law, classifications (NACE), official guidance
 - **Germany** (`DE`): law, case law, classifications (WZ), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (GrESt, KiSt, GewSt, GrSt) and national figures of the year
@@ -160,11 +160,11 @@ npx skills add veriacta/veriacta-mcp --skill veriacta
 - How do I fill in field K_47 of JPK_V7?
 - Compare the general VAT rate in Poland and Spain, with the articles.
 
-## Tools (8)
+## Tools (9)
 
 Every tool only reads: none creates, changes or deletes anything. Every tool takes the country as `jurisdiction`.
 
-- **`jurisdictions`** [read-only]: The countries that are live and what each offers: law, classifications, official guidance, tax forms and due dates, company registers, local and regional tax rates, case law. With a country, its notes on how to ask.
+- **`jurisdictions`** [read-only]: The countries that are live and what each offers: law, classifications, official guidance, tax forms and due dates, company registers, local and regional tax rates, case law, obligations. With a country, its notes on how to ask.
 - **`law_lookup`** [read-only]: Provisions of a country's law in force on a date, in full, with their official citation and source.
 - **`classification_lookup`** [read-only]: A country's official activity or product classification: what a code includes and excludes, the codes closest to a description, how a code moves between versions.
 - **`guidance_lookup`** [read-only]: Passages from an authority's official guides, handbooks and rulings.
@@ -172,6 +172,7 @@ Every tool only reads: none creates, changes or deletes anything. Every tool tak
 - **`company_lookup`** [read-only, reads live registers]: A company in a country's public registers on a given day: tax status, register entry and who may represent it, and whether a bank account is registered for it, as far as the country's registers give it (see `jurisdictions`).
 - **`tax_rates_lookup`** [read-only]: Local and regional tax rates by place and year: what a region or a municipality sets on income, property, property transfers, business profits, wages, inheritance and wealth, with brackets, reduced rates and their conditions; and, with tax FIGURES, the national figures of a year, each with its period: interest rates, minimum wage, social security, exempt allowances, price indexes. Where the country has it (see `jurisdictions`).
 - **`case_law_lookup`** [read-only]: Court judgments that interpret or apply the law, linked to the provisions they concern: case number, date, keywords, operative part and a link to the official text; read gives the grounds by paragraph.
+- **`obligations_lookup`** [read-only]: What statutes require of businesses and people: who must do what, by when and how often, each obligation with the words of the provision in force, its citation, the penalties and exceptions that name it, and the day its words change when that is known.
 
 The server also offers a guide (`veriacta://guide`), a guide per country and prompts for the common workflows. Every result carries
 its text and the same body as structured content, under a published output schema.

@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "veriacta",
   "displayName": "VeriActa",
-  "version": "1.68.0+2a9e4ad4",
+  "version": "1.69.0+47c821df",
   "description": "EU law and the law of 23 European countries for your agent: provisions quoted in full with citations, as in force on the date you ask about.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [

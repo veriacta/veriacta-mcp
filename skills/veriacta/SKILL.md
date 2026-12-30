@@ -35,7 +35,7 @@ Steps for each assistant: https://veriacta.ai/connect
 Every tool takes the country as `jurisdiction` (an ISO code). There is one set of tools however many countries
 are live; what is particular to a country comes from `jurisdictions`.
 
-- **PL** Poland: law, classifications PKD and PKWiU and KSEF and JPK_V7, official guidance, tax forms, payment codes and due dates, company registers (nip, krs, regon, kw), local and regional tax rates (NIERUCHOMOSCI, ROLNY, LESNY) and national figures of the year. Ask in Polish, in the words of the statute; name the act in `act` (for example "ustawa o VAT"); `action` resolve identifies an act by its name or Dz.U. reference, act gives its data, consolidated text, amending acts and outline.
+- **PL** Poland: law, classifications PKD and PKWiU and KSEF and JPK_V7, official guidance, tax forms, payment codes and due dates, company registers (nip, krs, regon, kw), local and regional tax rates (NIERUCHOMOSCI, ROLNY, LESNY) and national figures of the year, obligations under the statutes. Ask in Polish, in the words of the statute; name the act in `act` (for example "ustawa o VAT"); `action` resolve identifies an act by its name or Dz.U. reference, act gives its data, consolidated text, amending acts and outline.
 - **ES** Spain: law, classifications CNAE and VERIFACTU and SII and FACTURAE and TICKETBAI, official guidance, tax forms, payment codes and due dates, company registers (vat, name), local and regional tax rates (IRPF, ITP, AJD, ISD, IP, IS, IVA, IBI, IVTM, ICIO, IAE) and national figures of the year. Ask in Spanish, in the words of the law; name the act in `act` (LIVA, LIRPF, "Ley 35/2006", "Código Civil" or CC, LEC); `action` search, then provision with the `path` it returned, or provision with the article as cited ("artículo 1124").
 - **EU** European Union: law, classifications NACE, official guidance. Ask in English, in the words of the act; name the act in `act` ("VAT Directive", "2006/112/EC", CELEX "32006L0112", "GDPR"); `action` search, then provision with the `path` it returned; `action` compare with `compare_with` for the national provisions that carry it.
 - **DE** Germany: law, classifications WZ, official guidance, tax forms, payment codes and due dates, company registers (vat, register, name), local and regional tax rates (GrESt, KiSt, GewSt, GrSt) and national figures of the year. Ask in German, in the words of the statute; name the act in `act` by its abbreviation (UStG, EStG, AO, HGB, BGB), a Land's act with its Land ("BayBO", "Bauordnung Sachsen"); `path` as German citations write it ("§ 12 Abs. 2 Nr. 1"); `action` search, then provision with the `path` it returned.
@@ -84,7 +84,7 @@ A capability a country does not have answers `NOT_AVAILABLE` and names the count
 
 **`jurisdictions`** (VeriActa: countries and what each offers)
 
-- Returns: The countries that are live and what each offers: law, classifications, official guidance, tax forms and due dates, company registers, local and regional tax rates, case law. With a country, its notes on how to ask.
+- Returns: The countries that are live and what each offers: law, classifications, official guidance, tax forms and due dates, company registers, local and regional tax rates, case law, obligations. With a country, its notes on how to ask.
 - Use for: The first time you work with a country, when you are not sure a country is covered, or when a tool answers NOT_AVAILABLE. It is free.
 - Then: Follow the country's notes: the language and terms to search in, how its acts are named and cited.
 - Arguments:
@@ -197,6 +197,23 @@ A capability a country does not have answers `NOT_AVAILABLE` and names the count
   - `to`: Only judgments delivered on or before this day, YYYY-MM-DD.
   - `limit`: How many judgments to return (1 to 10, default 5).
 
+**`obligations_lookup`** (VeriActa: who must do what, by when)
+
+- Returns: What statutes require of businesses and people: who must do what, by when and how often, each obligation with the words of the provision in force, its citation, the penalties and exceptions that name it, and the day its words change when that is known.
+- Use for: What a VAT payer files every month, what an employer owes under an act, or what a published amendment changes in someone's duties. Ask by act, topic, addressee, kind or how often. Where a country has it (see `jurisdictions`).
+- Then: Rely on `quote`: `what` is a short description of it. Where no deadline is given, read the quote before saying there is none. For the due dates of a period call tax_filing_lookup, for the rest of the act law_lookup.
+- Arguments:
+  - `jurisdiction` (required): Whose law: an ISO country code.
+  - `act`: Only this act, by any name law_lookup takes ("ustawa o VAT", "Kodeks pracy") or its act_id ("DU/2004/535").
+  - `topic`: Only acts on this topic. companies: also trade and consumers; environment: also buildings, fire safety and machines.
+  - `who`: Only obligations of: taxpayer (podatnik), remitter (płatnik podatku), contribution_payer (płatnik składek), employer (pracodawca), employee (pracownik), insured (ubezpieczony), company (spółka lub jej wspólnik),…
+  - `kind`: Only this kind of obligation. returns: returns and declarations to an office; information: telling an office or a person something else; documents: what must be handed over or kept.
+  - `every`: Only this often. event: each time something happens; always: a standing duty; request: when an office or a person asks.
+  - `with_deadline`: true: only obligations whose time limit was read.
+  - `changing`: true: only obligations whose words change or end on a day already known (`changes_on`).
+  - `page`: The next page, when `pages` is more than 1.
+  - `limit`: Obligations a page (1 to 50, default 10).
+
 ## Common workflows
 
 **A tax or legal question.** `law_lookup` with the country's code, the question in its language and, when you know
@@ -223,6 +240,10 @@ read the page it points to, then confirm the legal basis with `law_lookup`.
 
 **What is due and when.** `tax_filing_lookup` with the period, the form or payment code when you know it, and the
 taxpayer's region (Spain, Germany). Report the due dates that fit the taxpayer and what the warnings say is left out.
+
+**What someone must do.** `obligations_lookup` (Poland) with the act or the topic and, when you know it, the addressee
+(`taxpayer`, `remitter`, `employer`) and how often. Quote each obligation with its citation. `tax_filing_lookup` gives
+the due dates of the period in question.
 
 **A tax that depends on the place.** `tax_rates_lookup` with the tax, the comune (Italy), the autonomous community
 (Spain), the Land (Germany, Austria), the council (United Kingdom, Ireland), the cadastral area (Czechia) or the municipality
