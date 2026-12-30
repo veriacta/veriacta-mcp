@@ -7,36 +7,42 @@
 
 Official EU and national law for AI assistants: cited provisions as in force on any date.
 
-VeriActa is an MCP server and legislation API that gives AI assistants and AI agents the official text of EU law and the law of 19 European countries. Connect it to Claude, ChatGPT or any other AI assistant that supports MCP connectors, ask a tax or legal question, and the answer quotes the provisions in force on the date you mean, in full, with their citation and a link to the official source.
+VeriActa is an MCP server and legislation API that gives AI assistants and AI agents the official text of EU law and the law of 22 European countries. Connect it to Claude, ChatGPT or any AI assistant that supports MCP connectors, ask a tax or legal question, and the answer quotes the provisions in force on the date you mean, in full, with citation and link to the official source.
 
-Sources: EU law from EUR-Lex, Polish law from the Dziennik Ustaw (ISAP), Spanish law from the BOE, German federal law from Gesetze im Internet, Danish law from Retsinformation, Dutch law from wetten.overheid.nl, Irish law from the Law Reform Commission's Revised Acts, Finnish law from Finlex, French law from Légifrance, Swedish law from Riksdagen's open data, Italian law from Normattiva, Czech law from e-Sbírka, Estonian law from Riigi Teataja, Slovak law from Slov-Lex, Luxembourg law from Legilux, Lithuanian law from the Register of Legal Acts (TAR), United Kingdom law from legislation.gov.uk, Swiss law from Fedlex, Norwegian law from Lovdata and Austrian law from RIS. Ask about today or a past date: every wording in the official history is kept, and a date the history does not cover is flagged, never guessed. Cross-border compare puts an article of an EU directive or regulation next to the national provisions that carry it. Judgments of the CJEU, the Cour de cassation and the Conseil d'État come linked to the provisions they apply.
+Sources: EU law from EUR-Lex, Polish law from the Dziennik Ustaw (ISAP), Spanish law from the BOE, German federal law from Gesetze im Internet, Danish law from Retsinformation, Dutch law from wetten.overheid.nl, Irish law from the Law Reform Commission's Revised Acts, Finnish law from Finlex, French law from Légifrance, Swedish law from Riksdagen's open data, Italian law from Normattiva, Czech law from e-Sbírka, Estonian law from Riigi Teataja, Slovak law from Slov-Lex, Luxembourg law from Legilux, Lithuanian law from the Register of Legal Acts (TAR), United Kingdom law from legislation.gov.uk, Swiss law from Fedlex, Norwegian law from Lovdata, Austrian law from RIS, Icelandic law from Althingi's Lagasafn, Flemish law from the Vlaamse Codex and Portuguese tax law from the Portal das Finanças. Ask about today or a past date: a date not covered is flagged, never guessed. Compare puts an EU article next to the national provisions that carry it. Judgments of the CJEU and of the courts of fourteen countries come linked to the provisions they apply.
 
-For Poland it also finds PKD activity codes and PKWiU product and service symbols, reads official guidance (ZUS, the Ministry of Finance, eureka tax rulings), and checks a company in the public registers: VAT status, white-list bank accounts, the KRS entry and who may represent it.
+For Poland it also finds PKD activity codes and PKWiU product and service symbols, reads official guidance (ZUS, the Ministry of Finance, eureka tax rulings), and checks companies: VAT status, white-list accounts, KRS entry and representatives. Companies in 19 more countries too.
 
-Six read-only tools, with the country as a parameter. Developers get the same law from the REST API (`/v1/law`). Sign in with OAuth or an API key; a new account gets 200 free credits. VeriActa gives legal information from official sources, not legal advice.
+Eight read-only tools, with the country as a parameter. Developers get the same law from the REST API (`/v1/law`). Sign in with OAuth or an API key; a new account gets 200 free credits. VeriActa gives legal information from official sources, not legal advice.
 
 ## Countries
 
-- **Poland** (`PL`): law, classifications (PKD, PKWiU), official guidance, company registers
-- **Spain** (`ES`): law
-- **European Union** (`EU`): law
-- **Germany** (`DE`): law
-- **Denmark** (`DK`): law
-- **Netherlands** (`NL`): law
-- **Ireland** (`IE`): law
-- **Finland** (`FI`): law
-- **France** (`FR`): law
-- **Sweden** (`SE`): law
-- **Italy** (`IT`): law
-- **Czechia** (`CZ`): law
-- **Estonia** (`EE`): law
-- **Slovakia** (`SK`): law
-- **Luxembourg** (`LU`): law
-- **Lithuania** (`LT`): law
-- **United Kingdom** (`GB`): law
-- **Switzerland** (`CH`): law
-- **Norway** (`NO`): law
-- **Austria** (`AT`): law
+- **Poland** (`PL`): law, classifications (PKD, PKWiU, KSEF, JPK_V7), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (NIERUCHOMOSCI, ROLNY, LESNY) and national figures of the year
+- **Spain** (`ES`): law, classifications (CNAE, VERIFACTU, SII, FACTURAE, TICKETBAI), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (IRPF, ITP, AJD, ISD, IP, IS, IVA, IBI, IVTM, ICIO, IAE) and national figures of the year
+- **European Union** (`EU`): law, classifications (NACE), official guidance
+- **Germany** (`DE`): law, classifications (WZ), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (GrESt, KiSt, GewSt, GrSt) and national figures of the year
+- **Denmark** (`DK`): law, classifications (DB), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (KOMMUNESKAT, GRUNDSKYLD) and national figures of the year
+- **Netherlands** (`NL`): law, classifications (SBI), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (OZB, WATERSCHAP, OPCENTEN) and national figures of the year
+- **Ireland** (`IE`): law, classifications (NACE), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (LPT) and national figures of the year
+- **Finland** (`FI`): law, classifications (TOL), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (KUNNALLISVERO, KIINTEISTOVERO) and national figures of the year
+- **France** (`FR`): law, classifications (NAF), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (TFPB, TFPNB, THRS, TEOM, CFE, DMTO) and national figures of the year
+- **Sweden** (`SE`): law, classifications (SNI), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (KOMMUNALSKATT) and national figures of the year
+- **Italy** (`IT`): law, classifications (ATECO, FATTURAPA), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (IRPEF, IMU) and national figures of the year
+- **Czechia** (`CZ`): law, classifications (CZ-NACE), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (DAN_Z_NEMOVITOSTI) and national figures of the year
+- **Estonia** (`EE`): law, classifications (EMTAK), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (MAAMAKS) and national figures of the year
+- **Slovakia** (`SK`): law, classifications (NACE), official guidance, tax forms, payment codes and due dates, company registers, national figures of the year
+- **Luxembourg** (`LU`): law, classifications (NACE), tax forms, payment codes and due dates, company registers, local and regional tax rates (ICC, IMPOT_FONCIER) and national figures of the year
+- **Lithuania** (`LT`): law, classifications (NACE), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (ZEMES_MOKESTIS) and national figures of the year
+- **United Kingdom** (`GB`): law, classifications (SIC), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (COUNCIL_TAX, RATES_NI, INCOME_TAX) and national figures of the year
+- **Switzerland** (`CH`): law, classifications (NOGA), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (STEUERFUSS) and national figures of the year
+- **Norway** (`NO`): law, classifications (SN), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (EIENDOMSSKATT) and national figures of the year
+- **Austria** (`AT`): law, classifications (ÖNACE), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (WBF, DZ) and national figures of the year
+- **Romania** (`RO`): no law yet, classifications (NACE), tax forms, payment codes and due dates, company registers, national figures of the year
+- **Hungary** (`HU`): no law yet, classifications (NACE), tax forms, payment codes and due dates, company registers, national figures of the year
+- **Bulgaria** (`BG`): no law yet, classifications (NACE), tax forms, payment codes and due dates, company registers, national figures of the year
+- **Iceland** (`IS`): law, classifications (ÍSAT), tax forms, payment codes and due dates, company registers, national figures of the year
+- **Belgium** (`BE`): law, classifications (NACE), tax forms, payment codes and due dates, company registers, national figures of the year
+- **Portugal** (`PT`): law, classifications (NACE), tax forms, payment codes and due dates, company registers, national figures of the year
 
 There is nothing to install or run on your machine. The server is hosted at `https://veriacta.ai/mcp`, and this repository
 holds its listing in the MCP Registry.
@@ -154,15 +160,17 @@ npx skills add veriacta/veriacta-mcp --skill veriacta
 - How do I fill in field K_47 of JPK_V7?
 - Compare the general VAT rate in Poland and Spain, with the articles.
 
-## Tools (6)
+## Tools (8)
 
 Every tool only reads: none creates, changes or deletes anything. Every tool takes the country as `jurisdiction`.
 
-- **`jurisdictions`** [read-only]: The countries that are live and what each offers: law, classifications, official guidance, company registers, case law. With a country, its notes on how to ask.
+- **`jurisdictions`** [read-only]: The countries that are live and what each offers: law, classifications, official guidance, tax forms and due dates, company registers, local and regional tax rates, case law. With a country, its notes on how to ask.
 - **`law_lookup`** [read-only]: Provisions of a country's law in force on a date, in full, with their official citation and source.
 - **`classification_lookup`** [read-only]: A country's official activity or product classification: what a code includes and excludes, the codes closest to a description, how a code moves between versions.
 - **`guidance_lookup`** [read-only]: Passages from an authority's official guides, handbooks and rulings.
-- **`company_lookup`** [read-only, reads live registers]: A company in a country's public registers on a given day: tax status, register entry and who may represent it, and whether a bank account is registered for it.
+- **`tax_filing_lookup`** [read-only, reads live registers]: A country's tax forms and payment codes and the due dates of a period, from the tax agency's own lists and calendar, with the public holidays that move them.
+- **`company_lookup`** [read-only, reads live registers]: A company in a country's public registers on a given day: tax status, register entry and who may represent it, and whether a bank account is registered for it, as far as the country's registers give it (see `jurisdictions`).
+- **`tax_rates_lookup`** [read-only]: Local and regional tax rates by place and year: what a region or a municipality sets on income, property, property transfers, business profits, wages, inheritance and wealth, with brackets, reduced rates and their conditions; and, with tax FIGURES, the national figures of a year, each with its period: interest rates, minimum wage, social security, exempt allowances, price indexes. Where the country has it (see `jurisdictions`).
 - **`case_law_lookup`** [read-only]: Court judgments that interpret or apply the law, linked to the provisions they concern: case number, date, keywords, operative part and a link to the official text; read gives the grounds by paragraph.
 
 The server also offers a guide (`veriacta://guide`), a guide per country and prompts for the common workflows. Every result carries
@@ -176,7 +184,8 @@ Your assistant sends data to one VeriActa endpoint, and to no other service:
   country, the question or search text, an act name, a classification code, a company identifier.
 
 To answer a call VeriActa reads its own copy of the official legislation; `company_lookup` asks the public company
-registers (the VAT white list, the court register, the EU's VIES) about the identifier you gave. The text of a
+registers (Poland: the VAT white list, the court register, REGON; the Netherlands: KVK's open data; Denmark: the
+published annual reports; the EU's VIES) about the identifier you gave. The text of a
 question is sent to AI model providers to search and rank the law. VeriActa does not use your questions to train
 models and does not sell data.
 

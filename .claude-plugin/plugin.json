@@ -1,7 +1,7 @@
 {
   "name": "veriacta",
   "displayName": "VeriActa",
-  "version": "1.11.0+7204192c",
+  "version": "1.67.0+a683018f",
   "description": "Official EU and national law for AI assistants: cited provisions as in force on any date.",
   "author": {
     "name": "VeriActa",
@@ -35,6 +35,12 @@
     "switzerland",
     "norway",
     "austria",
+    "romania",
+    "hungary",
+    "bulgaria",
+    "iceland",
+    "belgium",
+    "portugal",
     "tax",
     "vat",
     "citations",
