@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "veriacta",
   "displayName": "VeriActa",
-  "version": "1.67.0+a683018f",
-  "description": "EU law and the law of 22 European countries for your agent: provisions quoted in full with citations, as in force on the date you ask about.",
+  "version": "1.68.0+2a9e4ad4",
+  "description": "EU law and the law of 23 European countries for your agent: provisions quoted in full with citations, as in force on the date you ask about.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "When must a personal data breach be reported under the GDPR? Quote the article with its citation.",
