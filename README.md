@@ -19,7 +19,7 @@ Nine read-only tools, with the country as a parameter. Developers get the same l
 
 - **Poland** (`PL`): law, case law, classifications (PKD, PKWiU, KSEF, JPK_V7), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (NIERUCHOMOSCI, ROLNY, LESNY) and national figures of the year, obligations under the statutes
 - **Spain** (`ES`): law, case law, classifications (CNAE, VERIFACTU, SII, FACTURAE, TICKETBAI), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (IRPF, ITP, AJD, ISD, IP, IS, IVA, IBI, IVTM, ICIO, IAE) and national figures of the year
-- **European Union** (`EU`): law, case law, classifications (NACE), official guidance
+- **European Union** (`EU`): law, case law, classifications (NACE), official guidance, tax forms, payment codes and due dates, company registers, VAT rates of every member state and national figures of the year
 - **Germany** (`DE`): law, case law, classifications (WZ), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (GrESt, KiSt, GewSt, GrSt) and national figures of the year
 - **Denmark** (`DK`): law, case law, classifications (DB), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (KOMMUNESKAT, GRUNDSKYLD) and national figures of the year
 - **Netherlands** (`NL`): law, case law, classifications (SBI), official guidance, tax forms, payment codes and due dates, company registers, local and regional tax rates (OZB, WATERSCHAP, OPCENTEN) and national figures of the year
